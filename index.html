@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4 — Kiểm nghiệm viên nén Sulfaguanidin 500 mg</title>
+<style>
+:root{--blue:#265c8a;--ink:#18304a;--soft:#5d6e80;--bg:#eef4f9;--card:#fff;--green:#1e7846;--red:#c6283e;--amber:#b46e0a;--line:#cfdde9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4a6e,#2e6ea3);color:#fff;padding:26px 18px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,34px)}
+header p{margin:0;opacity:.92}
+.badge{display:none;background:#ffd75e;color:#5a4300;font-weight:700;border-radius:999px;padding:3px 14px;margin-top:10px}
+body.gv .badge{display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 4px;max-width:980px;margin:auto}
+nav button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+nav button.active{background:var(--blue);color:#fff}
+nav button.done{border-color:var(--green);color:var(--green)}
+nav button.done.active{background:var(--green);color:#fff}
+nav button:disabled{opacity:.38;cursor:not-allowed}
+main{max-width:980px;margin:auto;padding:14px 14px 60px}
+section.ind{display:none;background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(24,48,74,.10);margin-top:12px}
+section.ind.show{display:block}
+h2{margin:0 0 4px;font-size:clamp(20px,3.4vw,27px);color:var(--blue)}
+.req{background:#e8f1f8;border-left:5px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0}
+video{width:100%;border-radius:12px;background:#0d2238;display:block}
+.debai{font-weight:700;margin:18px 0 6px}
+.reveal-frames{background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
+.frame-picker{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fbfdff}
+.frame-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.frame-choice{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.frame-choice[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.error-detail{border:1.5px solid #f3c3cb;background:#fff7f8;border-radius:12px;padding:14px;margin:12px 0}
+.error-detail h3{margin:0 0 10px;color:var(--red)}
+.error-detail label{display:block;font-weight:700;margin:10px 0 5px}
+.error-detail textarea{min-height:64px}
+fieldset{border:1.5px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 16px}
+legend{font-weight:700;padding:0 6px}
+label.opt{display:block;padding:5px 0;cursor:pointer}
+textarea{width:100%;min-height:74px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.submit{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 30px;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.skip{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;margin-top:10px}
+.feedback{border-radius:12px;padding:14px 16px;margin-top:16px;display:none}
+.feedback.hint{display:block;background:#fff6e0;border:1.5px solid #ecc26a}
+.feedback.ok{display:block;background:#e5f4ec;border:1.5px solid #8fceac}
+.feedback.answer{display:block;background:#e8f1f8;border:1.5px solid var(--blue)}
+.feedback h3{margin:0 0 8px}
+.feedback ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#e8f1f8}
+.gv-answer{display:none;background:#fffbe8;border:1.5px dashed var(--amber);border-radius:12px;padding:14px 16px;margin-top:16px}
+body.gv .gv-answer{display:block}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 34px}
+.post-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:#fbfdff}
+.post-card h3{margin:0 0 8px;color:var(--blue)}
+.post-card input[type=text],.post-card input[type=number],.post-card select{font:inherit;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);max-width:100%}
+.post-card input[type=text],.post-card input[type=number]{width:min(260px,100%)}
+.inline-input{display:inline-block;width:150px!important;margin:4px}
+.match-row{display:grid;grid-template-columns:1fr minmax(180px,1fr);gap:10px;align-items:center;margin:10px 0}
+.order-list{display:grid;gap:9px;margin:12px 0}
+.order-step{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.order-step .num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-weight:800}
+.order-step.selected{border-color:var(--blue);background:#e8f1f8}
+.order-step.selected .num{background:var(--blue);color:#fff}
+.reset-order{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+.lan3-banner{background:#fff6e0;border:2px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
+.lan3-banner .timer{font-size:22px;font-weight:800;color:var(--red)}
+body.lan3-done .post-card .gv-answer{display:block}
+.completion-box{background:#e5f4ec;border:1.5px solid #8fceac;border-radius:12px;padding:16px;margin-top:18px}
+@media(max-width:560px){.match-row{grid-template-columns:1fr}} 
+@media(max-width:560px){section.ind{padding:14px}.frame-choice{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 4 — Kiểm nghiệm viên nén Sulfaguanidin 500 mg</h1>
+  <p>Viên nén sulfaguanidin 500 mg · Clip không có tiếng, hãy đọc phụ đề · Số liệu trong clip là ví dụ minh họa</p>
+  <p style="font-weight:700;margin-top:8px">Hoàn thành hoạt động này trước buổi thực nghiệm trên lớp. Bạn phải trả lời đầy đủ câu hỏi của cả 5 chỉ tiêu, câu tổng hợp và hoạt động Post-test.</p>
+  <p>Hãy xem clip, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
+  <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Cả 5 chỉ tiêu, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Mỗi chỉ tiêu làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
+<script>
+const DATA=[
+{id:1,title:"Chỉ tiêu 1 — Hình thức",video:"clip-chi-tieu-1.mp4",
+ req:"Yêu cầu: viên màu trắng. Nhận xét bằng cảm quan, viên phải đạt yêu cầu đã nêu.",
+ frames:[["1.1","Khay viên, yêu cầu viên màu trắng"],["1.2","Quan sát viên dưới ánh sáng ban ngày"],["1.3","Soi khay viên dưới đèn vàng góc phòng tối"],["1.4","Ghi nhận xét vào sổ tay"],["1.5","Đối chiếu yêu cầu, ghi phiếu"]],
+ wrong:["1.3","1.4"],
+ missingOpts:["Chưa cân riêng từng viên","Chưa ghi kết quả vào phiếu kiểm nghiệm","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý nguồn sáng dùng để nhận xét màu ở từng khung, và điều ghi trong sổ tay là kết luận hay mô tả quan sát thực tế của mẫu.",
+ errKeys:[[[ "den vang","anh sang vang","goc toi","den ban","nga vang"],["anh sang ban ngay","cua so"]],
+          [["chi ghi dat","ghi dat","thieu mo ta","khong ghi mau","khong mo ta"],["vien mau trang","mo ta","mau quan sat","mau thuc te"]]],
+ verdictKeys:[["dat"],["trang"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 1.3:</b> soi khay viên dưới đèn vàng trong góc phòng tối làm viên ngả vàng, sai lệch nhận xét màu; sửa lại là đưa viên ra ánh sáng ban ngày rồi mới nhận xét.</li><li><b>Thao tác sai 2 — khung 1.4:</b> sổ tay chỉ ghi “Đạt”, không có mô tả quan sát thực tế; sửa lại là ghi mô tả thực tế của mẫu: “Viên màu trắng”.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì viên màu trắng đúng yêu cầu hình thức.</li></ul>"},
+{id:2,title:"Chỉ tiêu 2 — Độ đồng đều khối lượng",video:"clip-chi-tieu-2.mp4",
+ req:"Yêu cầu: chênh lệch ±5% so với khối lượng trung bình (viên nén có khối lượng trung bình từ 250 mg trở lên). Cân riêng biệt 20 đơn vị lấy ngẫu nhiên, tính khối lượng trung bình; không quá 2 đơn vị ngoài giới hạn và không đơn vị nào vượt gấp đôi giới hạn.",
+ frames:[["2.1","Khay 20 viên và cân phân tích"],["2.2","Đặt các viên lên cân, ghi số chỉ"],["2.3","Bảng khối lượng 20 viên"],["2.4","Tính khối lượng trung bình và giới hạn"],["2.5","Đối chiếu từng viên với giới hạn"],["2.6","Ghi đánh giá vào sổ tay"],["2.7","Ghi kết quả vào phiếu"]],
+ wrong:["2.2","2.6"],
+ missingOpts:["Chưa tính khối lượng trung bình","Chưa cân thêm 20 viên khác","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý cách đặt viên lên cân ở một khung có cho biết khối lượng từng viên hay không, và dòng ghi đánh giá trong sổ tay có chỉ rõ đơn vị nào, khối lượng bao nhiêu hay không. Ghi khối lượng tới 4 chữ số thập phân.",
+ errKeys:[[[ "can chung","ca 20 vien","mot lan","cung luc","khong can rieng"],["can rieng","tung vien","rieng biet"]],
+          [["khong ghi ro","thieu vien nao","khong neu","chi ghi chung","khong chi ro","thieu khoi luong"],["ghi ro","vien 7","vien 14","0,5150","0,5920","0,515","0,592","chi ro"]]],
+ verdictKeys:[["dat"],["2/20","2 trong 20"],["0,5250","0,5802","5%","gioi han"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 2.2:</b> cân chung cả 20 viên một lần (11,0520 g) chỉ cho tổng khối lượng, không biết khối lượng từng viên nên không đánh giá được độ đồng đều; sửa lại là cân riêng biệt từng viên trong 20 viên lấy ngẫu nhiên.</li><li><b>Thao tác sai 2 — khung 2.6:</b> sổ tay chỉ ghi “Không quá hai đơn vị vượt giới hạn cho phép”, không ghi rõ đơn vị nào và khối lượng bao nhiêu; sửa lại là ghi rõ viên 7 nặng 0,5150 g và viên 14 nặng 0,5920 g là hai viên ngoài khoảng 0,5250–0,5802 g.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> khối lượng trung bình 11,0520/20 = 0,5526 g; giới hạn ±5% là 0,5250–0,5802 g; 2/20 viên ngoài giới hạn và không viên nào vượt gấp đôi giới hạn (0,4973–0,6079 g) nên đạt.</li></ul>"},
+{id:3,title:"Chỉ tiêu 3 — Định tính",video:"clip-chi-tieu-3.mp4",
+ req:"Yêu cầu: phải có phản ứng của sulfaguanidin. Phép thử A: bột viên khoảng 0,2 g sulfaguanidin thêm 5 ml natri hydroxyd 10%, đun sôi, có hơi amoniac bay lên. Phép thử B: bột viên khoảng 50 mg thêm 2 ml acid hydrocloric 10%, lắc kỹ, lọc, làm lạnh dịch lọc trong nước đá, thêm 4 ml natri nitrit 1%, lắc đều; lấy 1 ml thêm 5 ml 2-naphtol trong kiềm, xuất hiện tủa đỏ thẫm. Phép thử C: sắc ký lớp mỏng silica gel F254, chấm 10 µl mỗi dung dịch, triển khai khoảng 15 cm, để khô, quan sát dưới tử ngoại 254 nm; vết chính của dung dịch thử phù hợp màu sắc, kích thước và Rf với dung dịch đối chiếu.",
+ frames:[["3.1","Ba phép thử A, B, C"],["3.2","Phép thử A: đun sôi với natri hydroxyd"],["3.3","Phép thử B: chuẩn bị dịch lọc"],["3.4","Phép thử B: thêm natri nitrit vào dịch lọc"],["3.5","Phép thử B: tủa đỏ thẫm"],["3.6","Phép thử C: chấm bản mỏng"],["3.7","Phép thử C: triển khai 15 cm"],["3.8","Phép thử C: soi tử ngoại"],["3.9","Ghi hiện tượng ba phép thử"]],
+ wrong:["3.4","3.8"],
+ missingOpts:["Chưa làm phép thử sắc ký lớp mỏng","Chưa ghi hiện tượng ba phép thử","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý nhiệt độ của dịch lọc trước khi thêm natri nitrit ở phép thử B, và bước sóng tử ngoại ghi trên tủ soi ở phép thử C.",
+ errKeys:[[[ "khong lam lanh","nhiet do phong","28","thieu nuoc da","khong co nuoc da"],["nuoc da","lam lanh"]],
+          [["365"],["254"]]],
+ verdictKeys:[["dat"],["amoniac"],["do tham"],["rf","254","phu hop"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 3.4:</b> phép thử B thêm ngay 4 ml natri nitrit 1% vào dịch lọc ở nhiệt độ phòng (28 °C trên nhiệt kế, ống trên bàn thường), không làm lạnh dịch lọc; sửa lại là làm lạnh dịch lọc trong nước đá rồi mới thêm natri nitrit 1%.</li><li><b>Thao tác sai 2 — khung 3.8:</b> quan sát bản mỏng dưới tử ngoại 365 nm; sửa lại là quan sát dưới tử ngoại 254 nm.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt (đúng): hơi amoniac ở phép thử A, tủa đỏ thẫm ở phép thử B, vết chính phù hợp màu sắc, kích thước và Rf ở phép thử C.</li></ul>"},
+{id:4,title:"Chỉ tiêu 4 — Định lượng",video:"clip-chi-tieu-4.mp4",
+ req:"Yêu cầu: hàm lượng sulfaguanidin từ 95,0% đến 105,0% so với lượng ghi trên nhãn. Cân 20 viên, tính khối lượng trung bình, nghiền bột mịn; cân chính xác bột viên tương ứng khoảng 0,200 g sulfaguanidin, thêm 15 ml acid hydrocloric 25% và 50 ml nước, lắc kỹ, thêm 2 g kali bromid, làm lạnh trong nước đá rồi chuẩn độ bằng natri nitrit 0,1 M; đầu nhỏ dung dịch chuẩn độ của buret phải ngập dưới mặt dung dịch cần chuẩn độ trong chuẩn độ điện thế tự động; lắc/khuấy nhẹ liên tục, nhỏ lúc đầu chừng 2 ml trong một phút, gần điểm tương đương nhỏ từng 0,1 ml và để yên ít nhất một phút sau mỗi lần thêm. 1 ml natri nitrit 0,1 M tương đương 21,42 mg sulfaguanidin.",
+ frames:[["4.1","Chuẩn độ nitrit, đo điện thế"],["4.2","Cân 20 viên, nghiền bột mịn"],["4.3","Chuẩn bị mẫu chuẩn độ"],["4.4","Làm lạnh cốc mẫu trong nước đá"],["4.5","Lắp hệ chuẩn độ điện thế tự động"],["4.6","Chuẩn độ bằng natri nitrit 0,1 M"],["4.7","Tốc độ nhỏ gần điểm tương đương"],["4.8","Đường đạo hàm, V = 9,25 ml"],["4.9","Tính hàm lượng 99,1%"]],
+ wrong:["4.5","4.6"],
+ missingOpts:["Chưa thêm kali bromid","Chưa ghi thể tích natri nitrit tiêu tốn","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý vị trí đầu buret so với mặt dung dịch trong cốc mẫu, và cốc mẫu đặt ở đâu trong lúc chuẩn độ so với yêu cầu duy trì lạnh của phép chuẩn độ nitrit.",
+ errKeys:[[[ "tren mat dung dich","khong ngap","dau buret tren","nam tren mat"],["ngap duoi mat","ngap trong","ngap duoi"]],
+          [["khong thau nuoc da","khong nuoc da","ban thuong","khong duy tri lanh","thieu thau"],["thau nuoc da","trong nuoc da","duy tri lanh","dat trong thau"]]],
+ verdictKeys:[["dat"],["99,1","99.1"],["95","105"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 4.5:</b> đầu nhỏ dung dịch chuẩn độ của buret nằm trên mặt dung dịch cần chuẩn độ; sửa lại là hạ buret cho đầu nhỏ ngập dưới mặt dung dịch trong chuẩn độ điện thế tự động.</li><li><b>Thao tác sai 2 — khung 4.6:</b> cốc chuẩn độ đặt trên bàn thường, không có thau nước đá xung quanh để duy trì lạnh trong lúc chuẩn độ nitrit; sửa lại là đặt cốc trong thau nước đá và duy trì lạnh suốt quá trình chuẩn độ.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> 9,25 × 21,42 = 198,14 mg; hàm lượng = 198,14 × (0,5526/0,2210)/500 × 100 = 99,1%, trong giới hạn 95,0–105,0% nên đạt.</li></ul>"},
+{id:5,title:"Chỉ tiêu 5 — Độ đồng đều đơn vị liều",video:"clip-chi-tieu-5.mp4",
+ req:"Yêu cầu: giá trị chấp nhận AV tính trên 10 đơn vị đầu tiên nhỏ hơn hoặc bằng 15%. Xi = wi × A/W, trong đó wi là khối lượng từng đơn vị, A là hàm lượng phần trăm dược chất theo nhãn từ phần định lượng, W là khối lượng trung bình các đơn vị dùng trong phần định lượng. AV = |M − X| + ks, k = 2,4 khi thử 10 đơn vị, k = 2,0 khi thử 30 đơn vị; M bằng X khi 98,5% ≤ X ≤ 101,5%, M bằng 98,5% khi X nhỏ hơn 98,5%, M bằng 101,5% khi X lớn hơn 101,5%.",
+ frames:[["5.1","AV trên 10 đơn vị đầu tiên"],["5.2","Cân riêng 10 viên, ghi wi"],["5.3","Tính hàm lượng từng viên Xi"],["5.4","Tính X và s"],["5.5","Xác định giá trị đối chiếu M"],["5.6","Tính giá trị chấp nhận AV"],["5.7","Đối chiếu AV với giới hạn 15%"],["5.8","Ghi kết quả vào phiếu"]],
+ wrong:["5.3","5.6"],
+ missingOpts:["Chưa xác định giá trị đối chiếu M","Chưa cân riêng từng viên","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý số khối lượng trung bình đưa vào mẫu số W của công thức Xi lấy từ đâu, và hằng số k dùng cho số đơn vị đem thử là bao nhiêu.",
+ errKeys:[[[ "0,5486","trung binh 10 vien","cua 10 don vi","10 vien thu"],["0,5526","dinh luong","dung trong dinh luong"]],
+          [["k = 2,0","k bang 2,0","2,0 thay","hang so 2,0"],["2,4"]]],
+ verdictKeys:[["dat"],["15"],["av","5,97","4,91"]],
+ model:"<ul><li><b>Thao tác sai 1 — khung 5.3:</b> bảng tính dùng W = 0,5486 g là khối lượng trung bình của 10 đơn vị thử; sửa lại là dùng W = 0,5526 g là khối lượng trung bình các đơn vị đã dùng trong phần định lượng. Tính đúng: Xi = wi × 99,1/0,5526, X = 98,38%, s = 2,44%, X nhỏ hơn 98,5% nên M = 98,5%.</li><li><b>Thao tác sai 2 — khung 5.6:</b> tính AV với k = 2,0 là hằng số cho 30 đơn vị; sửa lại là k = 2,4 khi thử 10 đơn vị. AV đúng = |98,5 − 98,38| + 2,4 × 2,44 = 5,97%.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> AV đúng 5,97% nhỏ hơn hoặc bằng 15% trên 10 đơn vị đầu tiên nên đạt (AV 4,91% trong clip là kết quả của hai cách tính sai trên).</li></ul>"}
+];
+const gv=new URLSearchParams(location.search).get("gv")==="1";
+if(gv)document.body.classList.add("gv");
+const state={};let unlocked=8,current=1;
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+function hit(text,groups){const t=norm(text);return groups.every(g=>g.some(k=>t.includes(norm(k))));}
+DATA.forEach(d=>{
+  state[d.id]={selected:new Set(),attempts:0,done:false};
+  const b=document.createElement("button");b.id="nav"+d.id;b.textContent=d.title.replace("Chỉ tiêu ","");
+  b.onclick=()=>show(d.id);nav.appendChild(b);
+  const sec=document.createElement("section");sec.className="ind";sec.id="sec"+d.id;
+  sec.innerHTML=`
+   <h2>${d.title}</h2><div class="req">${d.req}</div>
+   <video controls preload="metadata" playsinline src="${d.video}"></video>
+   <div class="quiz">
+    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn:</p>
+    <button class="reveal-frames" type="button" aria-expanded="false">Hãy chọn khung hình có lỗi sai</button>
+    <div class="frame-picker" hidden>
+      <p><b>1) Tích chọn nút của khung hình có lỗi sai.</b> Số khung tương ứng nhãn nhỏ trong clip.</p>
+      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">Khung ${f[0]}</button>`).join("")}</div>
+      <div class="error-details">${d.frames.map(f=>`
+        <div class="error-detail" data-code="${f[0]}" hidden>
+          <h3>Khung ${f[0]}</h3>
+          <label for="err${d.id}-${f[0]}">Lỗi sai phát hiện là gì:</label>
+          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong khung này là …"></textarea>
+          <label for="fix${d.id}-${f[0]}">Cách chỉnh sửa:</label>
+          <textarea class="fix-text" id="fix${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Cách thực hiện đúng là …"></textarea>
+        </div>`).join("")}
+      </div>
+    </div>
+    <fieldset><legend>2) Bước nào còn thiếu trong clip?</legend>
+      ${d.missingOpts.map((o,i)=>`<label class="opt"><input type="radio" name="miss${d.id}" value="${i}"> ${o}</label>`).join("")}
+    </fieldset>
+    <fieldset><legend>3) Đánh giá kết quả chỉ tiêu này</legend>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="dat"> Đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="khong"> Không đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="thulai"> Chưa kết luận được, phải thử lại</label>
+      <textarea id="verTxt${d.id}" placeholder="Căn cứ giới hạn: …" style="margin-top:8px"></textarea>
+    </fieldset>
+    <button class="submit" type="button">Nộp nhận xét</button>
+    <div class="feedback"></div>
+    <div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3>${d.model}</div>
+   </div>`;
+  main.appendChild(sec);
+  const picker=sec.querySelector(".frame-picker"),reveal=sec.querySelector(".reveal-frames");
+  reveal.onclick=()=>{
+    picker.hidden=!picker.hidden;
+    reveal.setAttribute("aria-expanded",String(!picker.hidden));
+    reveal.textContent=picker.hidden?"Hãy chọn khung hình có lỗi sai":"Ẩn các nút khung hình";
+  };
+  sec.querySelectorAll(".frame-choice").forEach(btn=>{
+    btn.onclick=()=>{
+      const code=btn.dataset.code,st=state[d.id],detail=sec.querySelector(`.error-detail[data-code="${code}"]`);
+      if(st.selected.has(code)){st.selected.delete(code);btn.setAttribute("aria-pressed","false");detail.hidden=true;}
+      else{st.selected.add(code);btn.setAttribute("aria-pressed","true");detail.hidden=false;}
+    };
+  });
+  sec.querySelector(".submit").onclick=()=>grade(d,sec);
+});
+const fin=document.createElement("section");fin.className="ind";fin.id="sec6";
+fin.innerHTML=`<h2>Câu hỏi tổng hợp cuối bài</h2>
+<table><tr><th>Chỉ tiêu</th><th>Kết quả minh họa</th><th>Yêu cầu</th></tr>
+<tr><td>Hình thức</td><td>Viên màu trắng</td><td>Viên màu trắng</td></tr>
+<tr><td>Độ đồng đều khối lượng</td><td>2/20 viên ngoài ±5%</td><td>Không quá 2/20, không viên vượt gấp đôi giới hạn</td></tr>
+<tr><td>Định tính</td><td>Hơi amoniac; tủa đỏ thẫm; vết chính phù hợp Rf</td><td>Có phản ứng của sulfaguanidin</td></tr>
+<tr><td>Định lượng</td><td>99,1%</td><td>95,0–105,0%</td></tr>
+<tr><td>Độ đồng đều đơn vị liều</td><td>AV = 4,91% theo cách tính trong clip</td><td>AV ≤ 15%</td></tr></table>
+<p class="debai">Hãy kết luận mẫu viên nén sulfaguanidin 500 mg minh họa đạt hay không đạt yêu cầu kiểm nghiệm của bài, và chỉ ra chỉ tiêu sát giới hạn nhất.</p>
+<label class="opt"><input type="radio" name="finVer" value="dat"> Mẫu đạt yêu cầu kiểm nghiệm</label>
+<label class="opt"><input type="radio" name="finVer" value="khong"> Mẫu không đạt yêu cầu kiểm nghiệm</label>
+<textarea id="finTxt" placeholder="Chỉ tiêu sát giới hạn nhất là … vì …" style="margin-top:8px"></textarea>
+<button class="submit" type="button">Nộp kết luận</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Mẫu đạt vì cả 5 chỉ tiêu đều đạt. Chỉ tiêu sát giới hạn nhất là độ đồng đều khối lượng: 2/20 viên nằm ngoài giới hạn ±5%, đúng bằng mức tối đa “không quá hai đơn vị” cho phép và không viên nào vượt gấp đôi giới hạn, nên vẫn đạt; nếu có thêm một viên ngoài giới hạn (3/20) thì không đạt.</p></div>`;
+main.appendChild(fin);
+const fb=document.createElement("button");fb.id="nav6";fb.textContent="Tổng hợp";fb.onclick=()=>show(6);nav.appendChild(fb);
+let finAttempts=0,finDone=false;
+fin.querySelector(".submit").onclick=()=>{
+  if(finDone)return;
+  const v=(fin.querySelector('input[name=finVer]:checked')||{}).value;
+  const t=document.getElementById("finTxt").value.trim();
+  const box=fin.querySelector(".feedback");
+  if(!v||t.length<10){box.className="feedback hint";box.innerHTML="<h3>Bạn chưa trả lời đầy đủ.</h3><p>Hãy chọn kết luận đạt/không đạt và ghi ngắn chỉ tiêu sát giới hạn nhất kèm lý do rồi nộp lại. Lần nộp chưa đầy đủ này không tính là một lần làm.</p>";return;}
+  const parts={"kết luận đạt/không đạt của mẫu":v==="dat",
+    "chỉ tiêu sát giới hạn nhất kèm căn cứ":hit(t,[["do dong deu khoi luong","khoi luong"],["2/20","2 trong 20"],["khong qua","toi da","sat gioi han","dung bang","hai don vi"]])};
+  const allOk=Object.values(parts).every(Boolean);
+  finAttempts++;
+  if(allOk||finAttempts>=2){
+    finDone=true;
+    fin.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận câu tổng hợp.</h3><p>Hãy chuyển sang hoạt động Post-test ở mục lục phía trên. Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+    checkCompletion();
+    show(current);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${finAttempts}</h3><p>Gợi ý ôn tập: so từng kết quả minh họa với giới hạn của nó và tìm chỉ tiêu chạm đúng mức tối đa cho phép. Hãy xem lại bảng kết quả và nộp lần 2.</p>`;
+  }
+};
+
+const post=document.createElement("section");post.className="ind";post.id="sec7";
+post.innerHTML=`<h2>Hoạt động Post-test nhiều hình thức</h2>
+<div class="req">Hãy hoàn thiện cả 5 hoạt động dưới đây, mỗi hoạt động ứng với một chỉ tiêu và một hình thức khác nhau. Mỗi hoạt động làm tối đa 2 lần; sau mỗi lần nộp, trang cho biết hoạt động đó đúng hay chưa đúng, bạn đã đúng bao nhiêu trên 5 hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</div>
+<div class="lan3-banner" id="lan3Notice"></div>
+<div class="gv-answer"><h3>Hướng dẫn giáo viên — mở lần ba tính điểm</h3><p>Sau khi kết thúc buổi thực hành trên lớp, gửi cho sinh viên địa chỉ trang này kèm tham số <b>?lan3=10</b> để mở lần ba tính điểm với thời gian làm bài 10 phút; đổi số sau dấu bằng để chọn thời lượng khác, ví dụ ?lan3=15 là 15 phút, ?lan3=1 mở lần ba với thời lượng mặc định 10 phút. Đồng hồ đếm ngược bắt đầu khi sinh viên mở link, hết giờ trang tự nộp và khóa bài. Sinh viên nộp một lượt đủ 5 hoạt động; sau khi nộp hoặc hết giờ, trang hiện kết quả, tỉ lệ phần trăm và đáp án, sinh viên không sửa bài được nữa.</p></div>
+
+<article class="post-card" id="post1">
+<h3>Post-test 1 — Hình thức: điền vào chỗ trống</h3>
+<p class="debai">Hãy hoàn thiện dòng ghi sổ tay cho mẫu quan sát dưới ánh sáng ban ngày thấy viên màu trắng.</p>
+<p>“Viên màu <input class="inline-input" type="text" id="pt1Color" autocomplete="off" placeholder="điền màu quan sát">.”</p>
+<button class="submit" type="button">Nộp hoạt động 1</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Ghi mô tả quan sát thực tế của mẫu: “Viên màu trắng.” Không chỉ ghi “Đạt” vào dòng mô tả kết quả hình thức.</p></div>
+</article>
+
+<article class="post-card" id="post2">
+<h3>Post-test 2 — Độ đồng đều khối lượng: sắp xếp thứ tự</h3>
+<p class="debai">Hãy bấm chọn các bước thử độ đồng đều khối lượng theo đúng thứ tự thực hiện.</p>
+<div class="order-list">
+<button class="order-step" type="button" data-step="3"><span class="num">?</span><span>Tính khoảng giới hạn ±5% theo khối lượng trung bình</span></button>
+<button class="order-step" type="button" data-step="1"><span class="num">?</span><span>Cân riêng biệt 20 viên lấy ngẫu nhiên, ghi khối lượng từng viên</span></button>
+<button class="order-step" type="button" data-step="5"><span class="num">?</span><span>Ghi rõ viên ngoài giới hạn, khối lượng của viên đó và kết luận vào sổ tay</span></button>
+<button class="order-step" type="button" data-step="2"><span class="num">?</span><span>Tính khối lượng trung bình của 20 viên</span></button>
+<button class="order-step" type="button" data-step="4"><span class="num">?</span><span>Đối chiếu từng viên với giới hạn, đếm số viên ngoài giới hạn</span></button>
+</div>
+<button class="reset-order" type="button" id="pt2Reset">Chọn lại thứ tự</button><br>
+<button class="submit" type="button">Nộp hoạt động 2</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Thứ tự đúng: 1) cân riêng biệt 20 viên lấy ngẫu nhiên, ghi khối lượng từng viên; 2) tính khối lượng trung bình; 3) tính khoảng giới hạn ±5% theo khối lượng trung bình; 4) đối chiếu từng viên, đếm số viên ngoài giới hạn; 5) ghi rõ viên ngoài giới hạn, khối lượng của viên đó và kết luận vào sổ tay.</p></div>
+</article>
+
+<article class="post-card" id="post3">
+<h3>Post-test 3 — Định tính: nối cột</h3>
+<p class="debai">Hãy nối mỗi phép thử định tính sulfaguanidin với hiện tượng tương ứng.</p>
+<div class="match-row"><label for="pt3A">Phép thử A — đun sôi bột viên với natri hydroxyd 10%</label>
+<select id="pt3A"><option value="">Chọn hiện tượng</option><option value="a">Tủa đỏ thẫm</option><option value="b">Hơi amoniac bay lên</option><option value="c">Vết chính phù hợp màu sắc, kích thước và Rf</option></select></div>
+<div class="match-row"><label for="pt3B">Phép thử B — natri nitrit rồi 2-naphtol trong kiềm</label>
+<select id="pt3B"><option value="">Chọn hiện tượng</option><option value="a">Hơi amoniac bay lên</option><option value="b">Vết chính phù hợp màu sắc, kích thước và Rf</option><option value="c">Tủa đỏ thẫm</option></select></div>
+<div class="match-row"><label for="pt3C">Phép thử C — sắc ký lớp mỏng, tử ngoại 254 nm</label>
+<select id="pt3C"><option value="">Chọn hiện tượng</option><option value="a">Vết chính phù hợp màu sắc, kích thước và Rf</option><option value="b">Tủa đỏ thẫm</option><option value="c">Hơi amoniac bay lên</option></select></div>
+<button class="submit" type="button">Nộp hoạt động 3</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Phép thử A nối với hơi amoniac bay lên; phép thử B nối với tủa đỏ thẫm; phép thử C nối với vết chính phù hợp màu sắc, kích thước và Rf với vết chính của dung dịch đối chiếu dưới tử ngoại 254 nm.</p></div>
+</article>
+
+<article class="post-card" id="post4">
+<h3>Post-test 4 — Định lượng: tính toán ngắn</h3>
+<p class="debai">Hãy tính hàm lượng sulfaguanidin theo lượng ghi trên nhãn và đánh giá kết quả kèm căn cứ.</p>
+<p>Khối lượng trung bình viên 0,5526 g; cân chính xác 0,2210 g bột viên; chuẩn độ bằng natri nitrit 0,1 M hết 8,90 ml; 1 ml natri nitrit 0,1 M tương đương 21,42 mg sulfaguanidin; lượng ghi trên nhãn 500 mg/viên.</p>
+<p><label>Hàm lượng tính được (% lượng ghi trên nhãn): <input type="text" inputmode="decimal" id="pt4Percent" autocomplete="off" placeholder="Ví dụ: 95,4"></label></p>
+<label class="opt"><input type="radio" name="pt4Ver" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt4Basis"><b>Giải thích:</b></label></p>
+<textarea id="pt4Basis" placeholder="Giải thích căn cứ: so số liệu với giới hạn/mức chất lượng…"></textarea>
+<button class="submit" type="button">Nộp hoạt động 4</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Khối lượng sulfaguanidin trong mẫu cân = 8,90 × 21,42 = 190,64 mg. Hàm lượng = 190,64 × (0,5526/0,2210)/500 × 100 = 95,4% lượng ghi trên nhãn, nằm trong giới hạn 95,0–105,0% nên đạt.</p><p>Lựa chọn đúng: <b>Đạt</b>. Giải thích mẫu: hàm lượng khoảng 95,4% nằm trong giới hạn 95,0–105,0% nên đạt.</p></div>
+</article>
+
+<article class="post-card" id="post5">
+<h3>Post-test 5 — Độ đồng đều đơn vị liều: trình bày đánh giá</h3>
+<p class="debai">Hãy trình bày cách xác định giá trị đối chiếu M, tính giá trị chấp nhận AV và kết luận cho phép thử dưới đây.</p>
+<p>Thử 10 đơn vị đầu tiên thu được hàm lượng trung bình X = 97,90% và độ lệch chuẩn s = 3,00%.</p>
+<p><label for="pt5Write"><b>Trình bày cách đánh giá:</b></label></p>
+<textarea id="pt5Write" placeholder="Trình bày cách xác định M từ X, hằng số k cho 10 đơn vị, phép tính AV và so với giới hạn…"></textarea>
+<p class="debai">Hãy lựa chọn kết luận của phép thử:</p>
+<label class="opt"><input type="radio" name="pt5Ver" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt5Ver" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt5Ver" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt5Ver" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt5Explain"><b>Giải thích:</b></label></p>
+<textarea id="pt5Explain" placeholder="Giải thích ngắn căn cứ đánh giá: so số liệu với giới hạn/mức chất lượng…"></textarea>
+<button class="submit" type="button">Nộp hoạt động 5</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>X = 97,90% nhỏ hơn 98,5% nên M = 98,5%. Thử 10 đơn vị nên k = 2,4. AV = |98,5 − 97,90| + 2,4 × 3,00 = 0,60 + 7,20 = 7,80%, nhỏ hơn hoặc bằng 15% nên đạt.</p><p>Lựa chọn đúng: <b>Đạt</b>.</p><p>Lựa chọn đúng: <b>Đạt</b>. Giải thích mẫu: AV = 7,80% không quá giới hạn 15% nên đạt ngay ở 10 đơn vị đầu tiên.</p></div>
+</article>
+
+<div id="completion" class="completion-box" hidden>
+<h3 style="margin:0 0 8px">Bạn đã hoàn thiện hoạt động</h3>
+<p>Bạn đã trả lời đầy đủ câu hỏi của cả 5 chỉ tiêu, câu tổng hợp và 5 hoạt động Post-test. Hãy chụp hoặc lưu màn hình hoàn thành này để đối chiếu khi vào lớp nếu giảng viên yêu cầu.</p>
+<p id="completionScore"></p>
+<p><b>Đáp án chi tiết sẽ được thảo luận trên lớp.</b></p>
+</div>`;
+main.appendChild(post);
+const pb=document.createElement("button");pb.id="nav7";pb.textContent="Post-test";pb.onclick=()=>show(7);nav.appendChild(pb);
+const postState={};let orderPick=[];const postValidators={},postHints={};
+function postScore(){const c=[1,2,3,4,5].filter(i=>postState[i]&&postState[i].correct).length;return{c,p:Math.round(c/5*100)};}
+function criteriaScore(){const c=[1,2,3,4,5].filter(i=>state[i].correct).length;return{c,p:Math.round(c/5*100)};}
+function parseNum(v){const n=Number(String(v||"").trim().replace(",","."));return Number.isFinite(n)?n:null;}
+function radioVal(name){const el=post.querySelector(`input[name=${name}]:checked`);return el?el.value:"";}
+function submitPost(n,validate,hint){
+  const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+  const st=postState[n]||(postState[n]={attempts:0,done:false});
+  if(st.done)return;
+  const result=validate();
+  if(result.missing&&result.missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${result.missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+  }
+  st.attempts++;
+  const parts=result.parts,allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const sc=postScore();
+  const scoreLine=`<p><b>Hoạt động Post-test ${n}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${sc.c}/5 hoạt động Post-test (${sc.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    st.done=true;card.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành hoạt động Post-test ${n}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+checkCompletion();
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${hint}</p><p>Hãy xem lại yêu cầu của chỉ tiêu và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+postValidators[1]=()=>{
+  const v=document.getElementById("pt1Color").value.trim(),tt=norm(v);
+  if(!v)return{missing:["điền màu quan sát thực tế vào dòng ghi sổ tay"]};
+  return{parts:{"ghi màu quan sát thực tế của mẫu":tt==="trang"||tt==="mau trang",
+    "không ghi kết luận thay mô tả":!tt.includes("dat")}};
+};postHints[1]="ghi mô tả quan sát thực tế của mẫu vào sổ tay, không chỉ ghi kết luận đạt.";
+post.querySelectorAll(".order-step").forEach(btn=>btn.onclick=()=>{
+  const step=Number(btn.dataset.step);
+  if(orderPick.includes(step))return;
+  orderPick.push(step);btn.classList.add("selected");
+  btn.querySelector(".num").textContent=orderPick.length;
+});
+document.getElementById("pt2Reset").onclick=()=>{
+  orderPick=[];post.querySelectorAll(".order-step").forEach(btn=>{btn.classList.remove("selected");btn.querySelector(".num").textContent="?";});
+};
+postValidators[2]=()=>{
+  if(orderPick.length<5)return{missing:["bấm chọn đủ 5 bước theo thứ tự"]};
+  return{parts:{"cân riêng từng viên rồi tính khối lượng trung bình":orderPick[0]===1&&orderPick[1]===2,
+    "tính giới hạn ±5% rồi đối chiếu từng viên":orderPick[2]===3&&orderPick[3]===4,
+    "ghi rõ viên ngoài giới hạn và kết luận sau cùng":orderPick[4]===5}};
+};postHints[2]="cân riêng biệt từng viên trước, giới hạn ±5% tính theo khối lượng trung bình, ghi sổ tay sau khi đối chiếu xong.";
+postValidators[3]=()=>{
+  const a=document.getElementById("pt3A").value,b=document.getElementById("pt3B").value,c=document.getElementById("pt3C").value;
+  if(!a||!b||!c)return{missing:["nối đủ ba phép thử với hiện tượng"]};
+  return{parts:{"phép thử A":a==="b","phép thử B":b==="c","phép thử C":c==="a"}};
+};postHints[3]="phép thử đun sôi với kiềm cho hơi khí; phép thử diazo hóa với 2-naphtol cho tủa màu; sắc ký lớp mỏng so vết với đối chiếu.";
+postValidators[4]=()=>{
+  const pct=parseNum(document.getElementById("pt4Percent").value),ver=radioVal("pt4Ver"),basis=document.getElementById("pt4Basis").value.trim();
+  const missing=[];if(pct===null)missing.push("nhập hàm lượng % tính được");if(!ver)missing.push("chọn một trong bốn kết luận đánh giá");if(basis.length<8)missing.push("ghi giải thích căn cứ đánh giá hàm lượng");
+  if(missing.length)return{missing};
+  return{parts:{"hàm lượng % tính từ thể tích chuẩn độ":Math.abs(pct-95.4)<=0.6,
+    "đánh giá đạt/không đạt":ver==="dat",
+    "căn cứ giới hạn 95,0–105,0%":hit(basis,[["95"],["105"]])}};
+};postHints[4]="nhân thể tích natri nitrit với 21,42 mg/ml, rồi quy về một viên bằng tỉ lệ khối lượng trung bình viên trên lượng bột cân và so với 500 mg ghi trên nhãn.";
+postValidators[5]=()=>{
+  const write=document.getElementById("pt5Write").value.trim(),ver=radioVal("pt5Ver"),explain=document.getElementById("pt5Explain").value.trim();
+  const missing=[];if(write.length<20)missing.push("trình bày cách xác định M, tính AV và so với giới hạn");if(!ver)missing.push("chọn một trong bốn kết luận đánh giá");
+  if(explain.length<10)missing.push("ghi giải thích căn cứ đánh giá");
+  if(missing.length)return{missing};
+  return{parts:{"xác định M từ X":hit(write,[["98,5","98.5"],["m"]]),
+    "hằng số k cho 10 đơn vị":hit(write,[["2,4","2.4"]]),
+    "giá trị AV tính được":hit(write,[["7,80","7.80","7,8"]]),
+    "so với giới hạn 15%":hit(write,[["15"]]),
+    "lựa chọn Đạt/Không đạt":ver==="dat",
+    "giải thích căn cứ đánh giá":hit(explain,[["7,80","7.80","7,8"],["15"],["khong qua","nho hon","dat"]])}};
+};postHints[5]="so X với khoảng 98,5–101,5% để xác định M, dùng hằng số k cho 10 đơn vị, rồi tính AV = |M − X| + ks và so với 15%.";
+
+const lan3Param=new URLSearchParams(location.search).get("lan3");
+const lan3Mode=lan3Param!==null;
+const lan3Minutes=lan3Mode?(Number(lan3Param)>1?Number(lan3Param):10):0;
+let lan3Finished=false,lan3Timer=null;
+const lan3Notice=document.getElementById("lan3Notice");
+if(!lan3Mode){
+  lan3Notice.innerHTML="<b>Post-test lần ba tính điểm chưa mở.</b> Hai lần làm hiện tại là luyện tập. Lần ba tính điểm sẽ do giảng viên mở bằng link riêng sau khi kết thúc buổi thực hành trên lớp theo thời khóa biểu, có giới hạn thời gian làm bài.";
+  for(let n=1;n<=5;n++)document.querySelector("#post"+n+" .submit").onclick=()=>submitPost(n,postValidators[n],postHints[n]);
+}else{
+  lan3Notice.innerHTML=`<b>Post-test lần ba — tính điểm.</b> Hãy làm đủ cả 5 hoạt động rồi nộp một lần. Thời gian làm bài: <b>${lan3Minutes} phút</b>, đồng hồ đếm ngược đã bắt đầu; hết giờ trang tự nộp và khóa bài. Sau khi nộp, trang hiện kết quả và đáp án, bạn không sửa bài được nữa. <span class="timer" id="lan3Timer"></span>`;
+  post.querySelectorAll(".post-card .submit,#pt2Reset").forEach(b=>b.style.display="none");
+  const lan3Btn=document.createElement("button");lan3Btn.className="submit";lan3Btn.id="lan3Submit";
+  lan3Btn.textContent="Nộp bài Post-test lần ba (tính điểm)";
+  document.getElementById("completion").before(lan3Btn);
+  const resultBox=document.createElement("div");resultBox.className="completion-box";resultBox.id="lan3Result";resultBox.hidden=true;
+  document.getElementById("completion").before(resultBox);
+  const deadline=Date.now()+lan3Minutes*60000;
+  function tickLan3(){
+    const left=Math.max(0,deadline-Date.now());
+    const mm=String(Math.floor(left/60000)).padStart(2,"0"),ss=String(Math.floor(left%60000/1000)).padStart(2,"0");
+    document.getElementById("lan3Timer").textContent="Thời gian còn lại: "+mm+":"+ss;
+    if(left<=0)finishLan3(true);
+  }
+  function finishLan3(auto){
+    if(lan3Finished)return;
+    const results={},missingAll=[];
+    for(let n=1;n<=5;n++){
+      const r=postValidators[n]();
+      if(r.missing&&r.missing.length){results[n]=false;missingAll.push("Hoạt động "+n+": "+r.missing.join("; "));}
+      else results[n]=Object.values(r.parts).every(Boolean);
+    }
+    if(!auto&&missingAll.length){
+      resultBox.hidden=false;
+      resultBox.innerHTML="<h3>Bạn chưa trả lời đầy đủ, chưa nộp bài lần ba.</h3><p>Còn thiếu: "+missingAll.join(" · ")+". Hãy bổ sung rồi nộp lại trong thời gian còn lại.</p>";
+      resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+    }
+    lan3Finished=true;clearInterval(lan3Timer);
+    let correct=0;
+    for(let n=1;n<=5;n++){
+      const st=postState[n]||(postState[n]={attempts:0,done:false});
+      st.attempts=3;st.done=true;st.correct=results[n];if(results[n])correct++;
+      const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+      box.className=results[n]?"feedback ok":"feedback hint";
+      box.innerHTML=`<h3>Hoạt động Post-test ${n} (lần ba tính điểm): ${results[n]?"Đúng":"Chưa đúng"}.</h3><p>Bài làm đã được khóa, đáp án của hoạt động này hiện ngay dưới đây.</p>`;
+      const ans=card.querySelector(".gv-answer h3");if(ans)ans.textContent="Đáp án";
+    }
+    post.querySelectorAll(".post-card input,.post-card select,.post-card textarea,.post-card button").forEach(el=>el.disabled=true);
+    lan3Btn.disabled=true;document.body.classList.add("lan3-done");
+    const pct=Math.round(correct/5*100);
+    resultBox.hidden=false;
+    resultBox.innerHTML=`<h3>Kết quả Post-test lần ba${auto?" (hết giờ, trang tự nộp)":""}</h3><p><b>Bạn đã đúng ${correct}/5 hoạt động Post-test (${pct}%).</b> Đây là điểm lần ba tính chính thức, chấm trên bài bạn đã nộp; bài làm đã khóa và không sửa được nữa. Đáp án từng hoạt động hiện ở mỗi hoạt động phía trên.</p><p>Hãy chụp màn hình kết quả này và nộp lại theo yêu cầu của giảng viên.</p>`;
+    lan3Notice.innerHTML="<b>Post-test lần ba đã nộp và khóa bài.</b> Kết quả và đáp án hiện ở phần Post-test phía dưới.";
+    resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  lan3Btn.onclick=()=>finishLan3(false);
+  tickLan3();lan3Timer=setInterval(tickLan3,250);
+}
+
+function show(id){
+  current=id;
+  document.querySelectorAll("section.ind").forEach(s=>s.classList.add("show"));
+  for(let i=1;i<=7;i++){const b=document.getElementById("nav"+i);
+    b.classList.toggle("active",i===id);
+    b.disabled=false;
+    if(i<=5)b.classList.toggle("done",state[i].done);}
+  const target=document.getElementById("sec"+id);
+  if(target&&window.__started)target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function checkCompletion(){
+  const allCriteria=[1,2,3,4,5].every(i=>state[i].done);
+  const allPost=[1,2,3,4,5].every(i=>postState[i]&&postState[i].done);
+  if(allCriteria&&finDone&&allPost){
+    const done=document.getElementById("completion");done.hidden=false;
+    const ps=postScore(),cs=criteriaScore();
+    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/5 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/5 chỉ tiêu trong phần chọn khung hình (${cs.p}%).`;
+    done.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+}
+function grade(d,sec){
+  const st=state[d.id];
+  if(st.done)return;
+  const miss=(sec.querySelector(`input[name=miss${d.id}]:checked`)||{}).value;
+  const ver=(sec.querySelector(`input[name=ver${d.id}]:checked`)||{}).value;
+  const verTxt=document.getElementById("verTxt"+d.id).value.trim();
+  const box=sec.querySelector(".feedback");
+  const missing=[];
+  if(st.selected.size===0)missing.push("chọn ít nhất một khung hình có lỗi sai");
+  const errTxt={},fixTxt={};
+  sec.querySelectorAll(".error-text").forEach(t=>{errTxt[t.dataset.code]=t.value.trim();});
+  sec.querySelectorAll(".fix-text").forEach(t=>{fixTxt[t.dataset.code]=t.value.trim();});
+  st.selected.forEach(code=>{
+    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở Khung "+code);
+    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở Khung "+code);
+  });
+  if(miss===undefined)missing.push("chọn bước còn thiếu");
+  if(!ver)missing.push("chọn đánh giá đạt/không đạt/thử lại");
+  if(verTxt.length<5)missing.push("ghi giải thích căn cứ đánh giá");
+  if(missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  st.attempts++;
+  const selected=[...st.selected].sort();
+  const parts={
+    "chọn đúng các khung hình có lỗi sai":selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
+    "lỗi sai phát hiện ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
+    "cách chỉnh sửa ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
+    "nhận xét bước còn thiếu":Number(miss)===d.missingOk,
+    "đánh giá đạt/không đạt kèm căn cứ":ver==="dat"&&hit(verTxt,d.verdictKeys)};
+  const allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const cs=criteriaScore();
+  const scoreLine=`<p><b>${d.title}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${cs.c}/5 chỉ tiêu (${cs.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành ${d.title.toLowerCase()}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p><p>${d.id<5?"Hãy chuyển sang chỉ tiêu tiếp theo ở mục lục phía trên.":"Hãy trả lời câu hỏi tổng hợp cuối bài."}</p>`;
+    sec.querySelector(".submit").disabled=true;
+    finish(d);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${d.hint}</p><p>Hãy xem lại clip và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finish(d){
+  state[d.id].done=true;
+  checkCompletion();
+  show(current);
+}
+show(1);window.__started=true;
+</script>
+</body>
+</html>
