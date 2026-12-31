@@ -76,9 +76,9 @@ body.lan3-done .post-card .gv-answer{display:block}
 <body>
 <header>
   <h1>Bài 4 — Kiểm nghiệm viên nén Sulfaguanidin 500 mg</h1>
-  <p>Viên nén sulfaguanidin 500 mg · Clip không có tiếng, hãy đọc phụ đề · Số liệu trong clip là ví dụ minh họa</p>
+  <p>Viên nén sulfaguanidin 500 mg · Chỉ tiêu 1–3: clip có tiếng và phụ đề, chọn bước có lỗi sai · Chỉ tiêu 4–5: clip không có tiếng, đọc phụ đề, chọn khung hình · Số liệu trong clip là ví dụ minh họa</p>
   <p style="font-weight:700;margin-top:8px">Hoàn thành hoạt động này trước buổi thực nghiệm trên lớp. Bạn phải trả lời đầy đủ câu hỏi của cả 5 chỉ tiêu, câu tổng hợp và hoạt động Post-test.</p>
-  <p>Hãy xem clip, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
+  <p>Hãy xem clip, chọn các bước hoặc khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng lựa chọn. Đáp án sẽ được thảo luận trên lớp.</p>
   <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
 </header>
 <nav id="nav"></nav>
@@ -86,36 +86,36 @@ body.lan3-done .post-card .gv-answer{display:block}
 <footer>Cả 5 chỉ tiêu, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Mỗi chỉ tiêu làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
 <script>
 const DATA=[
-{id:1,title:"Chỉ tiêu 1 — Hình thức",video:"clip-chi-tieu-1.mp4",
+{id:1,title:"Chỉ tiêu 1 — Hình thức",video:"clip-chi-tieu-1.mp4",stepMode:true,
  req:"Yêu cầu: viên màu trắng. Nhận xét bằng cảm quan, viên phải đạt yêu cầu đã nêu.",
- frames:[["1.1","Khay viên, yêu cầu viên màu trắng"],["1.2","Quan sát viên dưới ánh sáng ban ngày"],["1.3","Soi khay viên dưới đèn vàng góc phòng tối"],["1.4","Ghi nhận xét vào sổ tay"],["1.5","Đối chiếu yêu cầu, ghi phiếu"]],
- wrong:["1.3","1.4"],
+ frames:[["1","Lấy ngẫu nhiên 20 viên lên khay"],["2","Quan sát từng viên trên khay"],["3","Nhận xét màu và cạnh viên"],["4","Ghi nhận xét vào sổ tay"],["5","Đối chiếu với yêu cầu"],["6","Kết luận và ghi kết quả"]],
+ wrong:["2","4"],
  missingOpts:["Chưa cân riêng từng viên","Chưa ghi kết quả vào phiếu kiểm nghiệm","Không thiếu bước nào"],missingOk:2,
- hint:"Chú ý nguồn sáng dùng để nhận xét màu ở từng khung, và điều ghi trong sổ tay là kết luận hay mô tả quan sát thực tế của mẫu.",
- errKeys:[[[ "den vang","anh sang vang","goc toi","den ban","nga vang"],["anh sang ban ngay","cua so"]],
+ hint:"Chú ý các mặt của viên đã được quan sát đầy đủ chưa, và điều ghi trong sổ tay là kết luận hay mô tả quan sát thực tế của mẫu.",
+ errKeys:[[[ "mot mat","chi xem mat truoc","khong lat","khong xem mat sau","mat truoc"],["lat vien","hai mat","mat sau","quan sat ca hai mat"]],
           [["chi ghi dat","ghi dat","thieu mo ta","khong ghi mau","khong mo ta"],["vien mau trang","mo ta","mau quan sat","mau thuc te"]]],
  verdictKeys:[["dat"],["trang"]],
- model:"<ul><li><b>Thao tác sai 1 — khung 1.3:</b> soi khay viên dưới đèn vàng trong góc phòng tối làm viên ngả vàng, sai lệch nhận xét màu; sửa lại là đưa viên ra ánh sáng ban ngày rồi mới nhận xét.</li><li><b>Thao tác sai 2 — khung 1.4:</b> sổ tay chỉ ghi “Đạt”, không có mô tả quan sát thực tế; sửa lại là ghi mô tả thực tế của mẫu: “Viên màu trắng”.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì viên màu trắng đúng yêu cầu hình thức.</li></ul>"},
-{id:2,title:"Chỉ tiêu 2 — Độ đồng đều khối lượng",video:"clip-chi-tieu-2.mp4",
+ model:"<ul><li><b>Thao tác sai 1 — Bước 2:</b> chỉ quan sát một mặt của từng viên, không lật mặt sau; sửa lại là quan sát cả hai mặt và cạnh viên.</li><li><b>Thao tác sai 2 — Bước 4:</b> sổ tay chỉ ghi “Đạt”, không có mô tả quan sát thực tế; sửa lại là ghi mô tả thực tế của mẫu: “Viên màu trắng”.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì viên màu trắng đúng yêu cầu hình thức.</li></ul>"},
+{id:2,title:"Chỉ tiêu 2 — Độ đồng đều khối lượng",video:"clip-chi-tieu-2.mp4",stepMode:true,
  req:"Yêu cầu: chênh lệch ±5% so với khối lượng trung bình (viên nén có khối lượng trung bình từ 250 mg trở lên). Cân riêng biệt 20 đơn vị lấy ngẫu nhiên, tính khối lượng trung bình; không quá 2 đơn vị ngoài giới hạn và không đơn vị nào vượt gấp đôi giới hạn.",
- frames:[["2.1","Khay 20 viên và cân phân tích"],["2.2","Đặt các viên lên cân, ghi số chỉ"],["2.3","Bảng khối lượng 20 viên"],["2.4","Tính khối lượng trung bình và giới hạn"],["2.5","Đối chiếu từng viên với giới hạn"],["2.6","Ghi đánh giá vào sổ tay"],["2.7","Ghi kết quả vào phiếu"]],
- wrong:["2.2","2.6"],
+ frames:[["1","Lấy ngẫu nhiên 20 viên, chuẩn bị cân"],["2","Cân riêng từng viên"],["3","Ghi khối lượng và tính trung bình"],["4","Tính giới hạn ±5%"],["5","Ghi đánh giá vào sổ tay"],["6","Đối chiếu và kết luận"]],
+ wrong:["2","5"],
  missingOpts:["Chưa tính khối lượng trung bình","Chưa cân thêm 20 viên khác","Không thiếu bước nào"],missingOk:2,
- hint:"Chú ý cách đặt viên lên cân ở một khung có cho biết khối lượng từng viên hay không, và dòng ghi đánh giá trong sổ tay có chỉ rõ đơn vị nào, khối lượng bao nhiêu hay không. Ghi khối lượng tới 4 chữ số thập phân.",
- errKeys:[[[ "can chung","ca 20 vien","mot lan","cung luc","khong can rieng"],["can rieng","tung vien","rieng biet"]],
+ hint:"Chú ý viên đã cân được đặt ở đâu so với viên chưa cân, và dòng ghi đánh giá trong sổ tay có chỉ rõ đơn vị nào, khối lượng bao nhiêu hay không. Ghi khối lượng tới 4 chữ số thập phân.",
+ errKeys:[[[ "khay chung","dat lai khay","tro lai khay","lan voi vien chua can","khong tach rieng"],["khay rieng","tach rieng","vien da can rieng","de rieng"]],
           [["khong ghi ro","thieu vien nao","khong neu","chi ghi chung","khong chi ro","thieu khoi luong"],["ghi ro","vien 7","vien 14","0,5150","0,5920","0,515","0,592","chi ro"]]],
  verdictKeys:[["dat"],["2/20","2 trong 20"],["0,5250","0,5802","5%","gioi han"]],
- model:"<ul><li><b>Thao tác sai 1 — khung 2.2:</b> cân chung cả 20 viên một lần (11,0520 g) chỉ cho tổng khối lượng, không biết khối lượng từng viên nên không đánh giá được độ đồng đều; sửa lại là cân riêng biệt từng viên trong 20 viên lấy ngẫu nhiên.</li><li><b>Thao tác sai 2 — khung 2.6:</b> sổ tay chỉ ghi “Không quá hai đơn vị vượt giới hạn cho phép”, không ghi rõ đơn vị nào và khối lượng bao nhiêu; sửa lại là ghi rõ viên 7 nặng 0,5150 g và viên 14 nặng 0,5920 g là hai viên ngoài khoảng 0,5250–0,5802 g.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> khối lượng trung bình 11,0520/20 = 0,5526 g; giới hạn ±5% là 0,5250–0,5802 g; 2/20 viên ngoài giới hạn và không viên nào vượt gấp đôi giới hạn (0,4973–0,6079 g) nên đạt.</li></ul>"},
-{id:3,title:"Chỉ tiêu 3 — Định tính",video:"clip-chi-tieu-3.mp4",
+ model:"<ul><li><b>Thao tác sai 1 — Bước 2:</b> viên đã cân lại đặt trở lại khay chung với viên chưa cân, dễ cân trùng hoặc bỏ sót; sửa lại là để viên đã cân vào khay riêng, tách khỏi viên chưa cân.</li><li><b>Thao tác sai 2 — Bước 5:</b> sổ tay chỉ ghi có 2 viên ngoài giới hạn, không ghi rõ đơn vị nào và khối lượng bao nhiêu; sửa lại là ghi rõ viên 7 nặng 0,5150 g và viên 14 nặng 0,5920 g là hai viên ngoài khoảng 0,5250–0,5802 g.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> khối lượng trung bình 11,0520/20 = 0,5526 g; giới hạn ±5% là 0,5250–0,5802 g; 2/20 viên ngoài giới hạn và không viên nào vượt gấp đôi giới hạn (0,4973–0,6079 g) nên đạt.</li></ul>"},
+{id:3,title:"Chỉ tiêu 3 — Định tính",video:"clip-chi-tieu-3.mp4",stepMode:true,
  req:"Yêu cầu: phải có phản ứng của sulfaguanidin. Phép thử A: bột viên khoảng 0,2 g sulfaguanidin thêm 5 ml natri hydroxyd 10%, đun sôi, có hơi amoniac bay lên. Phép thử B: bột viên khoảng 50 mg thêm 2 ml acid hydrocloric 10%, lắc kỹ, lọc, làm lạnh dịch lọc trong nước đá, thêm 4 ml natri nitrit 1%, lắc đều; lấy 1 ml thêm 5 ml 2-naphtol trong kiềm, xuất hiện tủa đỏ thẫm. Phép thử C: sắc ký lớp mỏng silica gel F254, chấm 10 µl mỗi dung dịch, triển khai khoảng 15 cm, để khô, quan sát dưới tử ngoại 254 nm; vết chính của dung dịch thử phù hợp màu sắc, kích thước và Rf với dung dịch đối chiếu.",
- frames:[["3.1","Ba phép thử A, B, C"],["3.2","Phép thử A: đun sôi với natri hydroxyd"],["3.3","Phép thử B: chuẩn bị dịch lọc"],["3.4","Phép thử B: thêm natri nitrit vào dịch lọc"],["3.5","Phép thử B: tủa đỏ thẫm"],["3.6","Phép thử C: chấm bản mỏng"],["3.7","Phép thử C: triển khai 15 cm"],["3.8","Phép thử C: soi tử ngoại"],["3.9","Ghi hiện tượng ba phép thử"]],
- wrong:["3.4","3.8"],
+ frames:[["1","Chuẩn bị bột viên và thuốc thử"],["2","Phép thử A: đun sôi với natri hydroxyd"],["3","Phép thử B: lọc và thêm thuốc thử"],["4","Phép thử B: quan sát hiện tượng"],["5","Phép thử C: chấm, triển khai và quan sát bản mỏng"],["6","So sánh vết thử với vết đối chiếu"],["7","Đối chiếu với yêu cầu"],["8","Kết luận và ghi kết quả"]],
+ wrong:["3","5"],
  missingOpts:["Chưa làm phép thử sắc ký lớp mỏng","Chưa ghi hiện tượng ba phép thử","Không thiếu bước nào"],missingOk:2,
  hint:"Chú ý nhiệt độ của dịch lọc trước khi thêm natri nitrit ở phép thử B, và bước sóng tử ngoại ghi trên tủ soi ở phép thử C.",
  errKeys:[[[ "khong lam lanh","nhiet do phong","28","thieu nuoc da","khong co nuoc da"],["nuoc da","lam lanh"]],
           [["365"],["254"]]],
  verdictKeys:[["dat"],["amoniac"],["do tham"],["rf","254","phu hop"]],
- model:"<ul><li><b>Thao tác sai 1 — khung 3.4:</b> phép thử B thêm ngay 4 ml natri nitrit 1% vào dịch lọc ở nhiệt độ phòng (28 °C trên nhiệt kế, ống trên bàn thường), không làm lạnh dịch lọc; sửa lại là làm lạnh dịch lọc trong nước đá rồi mới thêm natri nitrit 1%.</li><li><b>Thao tác sai 2 — khung 3.8:</b> quan sát bản mỏng dưới tử ngoại 365 nm; sửa lại là quan sát dưới tử ngoại 254 nm.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt (đúng): hơi amoniac ở phép thử A, tủa đỏ thẫm ở phép thử B, vết chính phù hợp màu sắc, kích thước và Rf ở phép thử C.</li></ul>"},
+ model:"<ul><li><b>Thao tác sai 1 — Bước 3:</b> phép thử B thêm ngay 4 ml natri nitrit 1% vào dịch lọc ở nhiệt độ phòng (28 °C trên nhiệt kế, ống trên bàn thường), không làm lạnh dịch lọc; sửa lại là làm lạnh dịch lọc trong nước đá rồi mới thêm natri nitrit 1%.</li><li><b>Thao tác sai 2 — Bước 5:</b> quan sát bản mỏng dưới tử ngoại 365 nm; sửa lại là quan sát dưới tử ngoại 254 nm.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt (đúng): hơi amoniac ở phép thử A, tủa đỏ thẫm ở phép thử B, vết chính phù hợp màu sắc, kích thước và Rf ở phép thử C.</li></ul>"},
 {id:4,title:"Chỉ tiêu 4 — Định lượng",video:"clip-chi-tieu-4.mp4",
  req:"Yêu cầu: hàm lượng sulfaguanidin từ 95,0% đến 105,0% so với lượng ghi trên nhãn. Cân 20 viên, tính khối lượng trung bình, nghiền bột mịn; cân chính xác bột viên tương ứng khoảng 0,200 g sulfaguanidin, thêm 15 ml acid hydrocloric 25% và 50 ml nước, lắc kỹ, thêm 2 g kali bromid, làm lạnh trong nước đá rồi chuẩn độ bằng natri nitrit 0,1 M; đầu nhỏ dung dịch chuẩn độ của buret phải ngập dưới mặt dung dịch cần chuẩn độ trong chuẩn độ điện thế tự động; lắc/khuấy nhẹ liên tục, nhỏ lúc đầu chừng 2 ml trong một phút, gần điểm tương đương nhỏ từng 0,1 ml và để yên ít nhất một phút sau mỗi lần thêm. 1 ml natri nitrit 0,1 M tương đương 21,42 mg sulfaguanidin.",
  frames:[["4.1","Chuẩn độ nitrit, đo điện thế"],["4.2","Cân 20 viên, nghiền bột mịn"],["4.3","Chuẩn bị mẫu chuẩn độ"],["4.4","Làm lạnh cốc mẫu trong nước đá"],["4.5","Lắp hệ chuẩn độ điện thế tự động"],["4.6","Chuẩn độ bằng natri nitrit 0,1 M"],["4.7","Tốc độ nhỏ gần điểm tương đương"],["4.8","Đường đạo hàm, V = 9,25 ml"],["4.9","Tính hàm lượng 99,1%"]],
@@ -152,16 +152,16 @@ DATA.forEach(d=>{
    <h2>${d.title}</h2><div class="req">${d.req}</div>
    <video controls preload="metadata" playsinline src="${d.video}"></video>
    <div class="quiz">
-    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn:</p>
-    <button class="reveal-frames" type="button" aria-expanded="false">Hãy chọn khung hình có lỗi sai</button>
+    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các bước hoặc khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng lựa chọn:</p>
+    <button class="reveal-frames" type="button" aria-expanded="false">${d.stepMode?"Hãy chọn bước có lỗi sai":"Hãy chọn khung hình có lỗi sai"}</button>
     <div class="frame-picker" hidden>
-      <p><b>1) Tích chọn nút của khung hình có lỗi sai.</b> Số khung tương ứng nhãn nhỏ trong clip.</p>
-      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">Khung ${f[0]}</button>`).join("")}</div>
+      <p><b>1) Tích chọn nút của ${d.stepMode?"bước":"khung hình"} có lỗi sai.</b> ${d.stepMode?"Số bước tương ứng nhãn “Bước …” trong clip; ngay từ bước chuẩn bị đã là Bước 1.":"Số khung tương ứng nhãn nhỏ trong clip."}</p>
+      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">${d.stepMode?"Bước":"Khung"} ${f[0]}</button>`).join("")}</div>
       <div class="error-details">${d.frames.map(f=>`
         <div class="error-detail" data-code="${f[0]}" hidden>
-          <h3>Khung ${f[0]}</h3>
+          <h3>${d.stepMode?"Bước":"Khung"} ${f[0]}${d.stepMode?" — "+f[1]:""}</h3>
           <label for="err${d.id}-${f[0]}">Lỗi sai phát hiện là gì:</label>
-          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong khung này là …"></textarea>
+          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong ${d.stepMode?"bước":"khung"} này là …"></textarea>
           <label for="fix${d.id}-${f[0]}">Cách chỉnh sửa:</label>
           <textarea class="fix-text" id="fix${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Cách thực hiện đúng là …"></textarea>
         </div>`).join("")}
@@ -185,7 +185,7 @@ DATA.forEach(d=>{
   reveal.onclick=()=>{
     picker.hidden=!picker.hidden;
     reveal.setAttribute("aria-expanded",String(!picker.hidden));
-    reveal.textContent=picker.hidden?"Hãy chọn khung hình có lỗi sai":"Ẩn các nút khung hình";
+    reveal.textContent=picker.hidden?(d.stepMode?"Hãy chọn bước có lỗi sai":"Hãy chọn khung hình có lỗi sai"):(d.stepMode?"Ẩn các nút bước":"Ẩn các nút khung hình");
   };
   sec.querySelectorAll(".frame-choice").forEach(btn=>{
     btn.onclick=()=>{
@@ -470,7 +470,7 @@ function checkCompletion(){
   if(allCriteria&&finDone&&allPost){
     const done=document.getElementById("completion");done.hidden=false;
     const ps=postScore(),cs=criteriaScore();
-    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/5 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/5 chỉ tiêu trong phần chọn khung hình (${cs.p}%).`;
+    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/5 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/5 chỉ tiêu trong phần chọn bước/khung hình (${cs.p}%).`;
     done.scrollIntoView({behavior:"smooth",block:"nearest"});
   }
 }
@@ -482,13 +482,13 @@ function grade(d,sec){
   const verTxt=document.getElementById("verTxt"+d.id).value.trim();
   const box=sec.querySelector(".feedback");
   const missing=[];
-  if(st.selected.size===0)missing.push("chọn ít nhất một khung hình có lỗi sai");
+  if(st.selected.size===0)missing.push(d.stepMode?"chọn ít nhất một bước có lỗi sai":"chọn ít nhất một khung hình có lỗi sai");
   const errTxt={},fixTxt={};
   sec.querySelectorAll(".error-text").forEach(t=>{errTxt[t.dataset.code]=t.value.trim();});
   sec.querySelectorAll(".fix-text").forEach(t=>{fixTxt[t.dataset.code]=t.value.trim();});
   st.selected.forEach(code=>{
-    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở Khung "+code);
-    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở Khung "+code);
+    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở "+(d.stepMode?"Bước ":"Khung ")+code);
+    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở "+(d.stepMode?"Bước ":"Khung ")+code);
   });
   if(miss===undefined)missing.push("chọn bước còn thiếu");
   if(!ver)missing.push("chọn đánh giá đạt/không đạt/thử lại");
@@ -502,9 +502,9 @@ function grade(d,sec){
   st.attempts++;
   const selected=[...st.selected].sort();
   const parts={
-    "chọn đúng các khung hình có lỗi sai":selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
-    "lỗi sai phát hiện ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
-    "cách chỉnh sửa ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
+    [d.stepMode?"chọn đúng các bước có lỗi sai":"chọn đúng các khung hình có lỗi sai"]:selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
+    [d.stepMode?"lỗi sai phát hiện ở từng bước đã chọn":"lỗi sai phát hiện ở từng khung đã chọn"]:d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
+    [d.stepMode?"cách chỉnh sửa ở từng bước đã chọn":"cách chỉnh sửa ở từng khung đã chọn"]:d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
     "nhận xét bước còn thiếu":Number(miss)===d.missingOk,
     "đánh giá đạt/không đạt kèm căn cứ":ver==="dat"&&hit(verTxt,d.verdictKeys)};
   const allOk=Object.values(parts).every(Boolean);
